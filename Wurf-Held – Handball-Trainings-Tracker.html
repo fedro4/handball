@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Wurf-Held</title>
+<style>
+:root{--bg:#f3f6fb;--card:#fff;--ink:#16253b;--mut:#66758c;--acc:#e8710a;--navy:#14325c;--ok:#2e9e5b;--gold:#f5b300;--line:#dde4ef;--on:#fff;color-scheme:light;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e1626;--card:#18243a;--ink:#eaf0fa;--mut:#9aa9c0;--navy:#7fb0ff;--line:#2a3a56;--on:#0e1626;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0e1626;--card:#18243a;--ink:#eaf0fa;--mut:#9aa9c0;--navy:#7fb0ff;--line:#2a3a56;--on:#0e1626;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.35 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+main{max-width:720px;margin:0 auto;padding:12px 14px 40px}
+h1{font-size:22px;margin:0;color:var(--navy)}
+.top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.lvl{background:var(--card);border-radius:16px;padding:10px 14px;margin:10px 0;border:1px solid var(--line)}
+.bar{height:12px;border-radius:8px;background:var(--line);overflow:hidden;margin-top:6px}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--acc),var(--gold));border-radius:8px;transition:width .4s}
+.tabs{display:flex;gap:6px;margin:10px 0}
+.tabs button{flex:1;padding:10px 2px;border-radius:12px;background:var(--card);color:var(--ink);font-weight:600;font-size:14px;font-family:inherit;border:1px solid var(--line)}
+.tabs button.on{background:var(--navy);color:var(--on);border-color:var(--navy)}
+.wk{display:flex;align-items:center;justify-content:space-between;margin:6px 0}
+.wk button.n{width:48px;height:48px;border-radius:24px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:24px}
+.wk div{text-align:center}.wk small{color:var(--mut)}
+.card{background:var(--card);border-radius:18px;padding:12px;margin:12px 0;border:1px solid var(--line)}
+.card h2{font-size:18px;margin:0 0 4px;color:var(--navy);display:flex;justify-content:space-between;gap:8px}
+.row{display:flex;gap:12px;padding:10px 0;border-top:1px solid var(--line);align-items:center}
+.st{flex:none;width:56px;height:56px;border-radius:50%;border:3px solid var(--line);background:transparent;font-size:28px;line-height:1;color:#fff;padding:0}
+.st.s1{background:var(--ok);border-color:var(--ok)}.st.s2{background:var(--gold);border-color:var(--gold)}
+.pop{animation:pop .5s}@keyframes pop{40%{transform:scale(1.35) rotate(-8deg)}}
+.mid{flex:1;min-width:0}.mid b{font-size:17px}.dos{color:var(--acc);font-weight:600;margin-left:6px;font-size:14px;white-space:nowrap}
+.ib{flex:none;width:38px;height:38px;border-radius:50%;border:1.5px solid var(--navy);background:var(--card);color:var(--navy);font:italic 700 20px Georgia,serif;padding:0}
+.tip{color:var(--mut);font-size:14px}
+.q{margin-top:6px;font-size:15px}
+input{font:inherit;width:64px;padding:6px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);text-align:center}
+input[type=date]{width:auto}
+.leg{color:var(--mut);font-size:14px;text-align:center}
+.done{background:linear-gradient(90deg,#2e9e5b22,#f5b30033);border-radius:12px;padding:8px;text-align:center;font-weight:700;margin-top:6px}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.bd{aspect-ratio:1;border-radius:16px;background:var(--bg);border:2px dashed var(--line);display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:12px;color:var(--mut)}
+.bd span{font-size:28px;filter:grayscale(1);opacity:.4}.bd.on{border:2px solid var(--gold);color:var(--ink)}.bd.on span{filter:none;opacity:1}
+.btn{background:var(--acc);color:#fff;border:0;border-radius:12px;padding:10px 16px;font-weight:600;font-size:16px;font-family:inherit}
+.btn.g{background:var(--line);color:var(--ink)}
+.e{display:flex;justify-content:space-between;align-items:center;padding:7px 0;border-top:1px solid var(--line)}
+.e em{color:var(--ok);font-style:normal;font-weight:700;margin-left:6px}.e button{border:0;background:none;color:var(--mut);font-size:18px}
+.f{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:6px 0}
+#toast{position:sticky;top:8px;z-index:5;text-align:center;font-weight:700;background:var(--gold);color:#111;border-radius:14px;padding:10px;display:none}
+.set{display:none}.set.on{display:block}
+.chips{display:flex;gap:8px;padding:4px 0;flex-wrap:wrap}.chip{border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:22px;padding:8px 14px;font-size:16px;font-weight:600;font-family:inherit}.chip.on{border-color:var(--acc);background:var(--acc);color:#fff}
+#ov{display:none;position:fixed;inset:0;z-index:9;background:#000a;padding:calc(env(safe-area-inset-top,0px) + 12px) 12px calc(env(safe-area-inset-bottom,0px) + 12px);overflow:auto}
+#ov.on{display:block}#ov .card{max-width:600px;margin:0 auto}
+#ov svg{width:100%;height:auto;max-height:280px;display:block;margin:8px 0}
+.pr{padding:9px 0;border-top:1px solid var(--line)}.pr>div{font-size:15px;margin-top:2px}.sh{font-size:19px;color:var(--navy);border-bottom:2px solid var(--acc);padding-bottom:4px;margin:26px 0 8px;scroll-margin-top:12px}.pr{scroll-margin-top:12px}h3{font-size:16px;color:var(--acc);margin:16px 0 4px}.bl{padding-left:20px;margin:6px 0}.bl li{margin:6px 0;font-size:15px}.box{background:#fdf1e3;border-left:4px solid var(--acc);border-radius:8px;padding:10px;margin:12px 0;color:#222;font-size:15px}.box.w{background:#fdecea;border-color:#c0392b}
+.cues{font-size:14px;color:var(--mut);padding-left:0;list-style:none;margin:4px 0}.cues b{color:var(--ink)}
+</style>
+</head>
+<body>
+<main>
+<div class="top"><h1 id="ttl"></h1><div><button class="btn g" id="lang"></button> <button class="btn g" id="gear">⚙︎</button></div></div>
+<div id="toast"></div>
+<div class="set card" id="set"></div>
+<div id="kids"></div>
+<div class="lvl" id="lvl"></div>
+<div class="tabs" id="tabs"></div>
+<div id="view"></div>
+</main>
+<div id="ov"></div>
+<script>
+const T={de:{app:"🤾 Wurf-Held",t:["Training","Messungen","Erfolge","Plan"],leg:"Tippe auf den Kreis: <b>✓ gemacht</b> · <b>⭐ sauber gemacht</b> · nochmal tippen = zurück",wk:"Woche {w} von 12",ph:"Phase {n}: {p}",cur:" · diese Woche",toCur:"Zur aktuellen Woche",ses:"Einheit {x}",sA:"Technik + Zielwurf",sB:"Technik + Kraft",done:"🎉 Einheit geschafft!",pts:"Punkte",of:"von",hit:"Treffer",st:"Sterne",left:"Noch {n} bis „{l}“",tn:"Empfohlen in Woche 1, 6 und 12 – immer gleiche Bedingungen.",tnow:" <b>Diese Woche ist Messwoche!</b>",save:"Speichern",vid:"Video gemacht",since:"{d} seit Start",rec:"🏆 Neuer Rekord!",needv:"Bitte Datum und Wert eintragen",bad:"Wochen-Abzeichen",wkn:"Woche {w}",best:"Meine Bestwerte",zf:"Zielfeld-Challenge",zfv:"{n} von 30 Punkten",set:"Einstellungen für {n}",nm:"Name:",sd:"Start des Plans:",rs:"Daten von {n} zurücksetzen",dk:"{n} entfernen",sure:"Sicher? Nochmal tippen",m1:"Nur auf diesem Gerät gespeichert.",m2:"Synchronisiert mit deinem Claude-Konto (iPhone und iPad).",add:"Hinzufügen",nph:"Name",needn:"Bitte einen Namen eintragen",welc:"Willkommen, {n}! 🎉",ok:"👍 Gemacht!",cl:"⭐ Super sauber!",how:"So geht’s",pl:"📖 Im Plan nachlesen",pl2:"🖼 Bildfolge im Plan",dose:"Dosis",close:"Schließen",kid:"Kind 1",pk:"Pkt."},
+es:{app:"🤾 Héroe del Lanzamiento",t:["Entreno","Mediciones","Logros","Plan"],leg:"Toca el círculo: <b>✓ hecho</b> · <b>⭐ hecho con limpieza</b> · otro toque = deshacer",wk:"Semana {w} de 12",ph:"Fase {n}: {p}",cur:" · esta semana",toCur:"A la semana actual",ses:"Sesión {x}",sA:"Técnica + tiro a diana",sB:"Técnica + fuerza",done:"🎉 ¡Sesión completada!",pts:"Puntos",of:"de",hit:"Aciertos",st:"estrellas",left:"Faltan {n} para «{l}»",tn:"Recomendado en las semanas 1, 6 y 12 – siempre en las mismas condiciones.",tnow:" <b>¡Esta semana toca medir!</b>",save:"Guardar",vid:"Vídeo hecho",since:"{d} desde el inicio",rec:"🏆 ¡Nuevo récord!",needv:"Introduce fecha y valor",bad:"Insignias semanales",wkn:"Semana {w}",best:"Mis mejores marcas",zf:"Reto de la zona de tiro",zfv:"{n} de 30 puntos",set:"Ajustes de {n}",nm:"Nombre:",sd:"Inicio del plan:",rs:"Restablecer datos de {n}",dk:"Eliminar a {n}",sure:"¿Seguro? Toca otra vez",m1:"Guardado solo en este dispositivo.",m2:"Sincronizado con tu cuenta de Claude (iPhone y iPad).",add:"Añadir",nph:"Nombre",needn:"Introduce un nombre",welc:"¡Bienvenido/a, {n}! 🎉",ok:"👍 ¡Hecho!",cl:"⭐ ¡Súper limpio!",how:"Cómo se hace",pl:"📖 Ver en el plan",pl2:"🖼 Secuencia en el plan",dose:"Dosis",close:"Cerrar",kid:"Niño 1",pk:"pts."}};
+const PH=[["Griff & Grundform","Agarre y forma básica"],["Kette & Rhythmus","Cadena y ritmo"],["Tempo & Treffsicherheit","Velocidad y precisión"]];
+const LV=[[0,"Anfänger","Principiante"],[20,"Wurf-Lehrling","Aprendiz de lanzamiento"],[50,"Ballkünstler","Artista del balón"],[100,"Zielwerfer","Tirador certero"],[160,"Wurfprofi","Profesional del lanzamiento"],[240,"Handball-Held","Héroe del balonmano"]];
+const X=(n,d,h,q,m,g)=>({n,d,h,q,m,g});
+const EX={
+WU:X(["Aufwärmen","Calentamiento"],["5 Min.","5 min"],["Locker laufen, Hopserlauf, Armkreisen vor/zurück (10 x), Rumpfdrehen (10 x), Ball um Hüfte und Kopf kreisen (8 x je Richtung).","Trotar suave, saltitos, círculos de brazos hacia delante/atrás (10 x), giros de tronco (10 x), pasar el balón alrededor de la cadera y la cabeza (8 x por sentido)."]),
+GR:X(["Ballgriff A1–A4","Agarre del balón A1–A4"],["3 Min.","3 min"],["Wähle 2–3 Übungen: A1 Spreizgriff halten (3 x 10 Sek. je Hand) · A2 Ball kreisen (8 x je Richtung) · A3 Hochwerfen &amp; fangen (2 x 10 je Hand) · A4 Schnipp-Wurf an die Wand (2 x 10). Der Ball liegt auf den gespreizten Fingerkuppen, die Handfläche bleibt frei. Hand noch zu klein? Softball oder Tennisball nehmen.","Elige 2–3 ejercicios: A1 mantener el agarre abierto (3 x 10 s por mano) · A2 hacer circular el balón (8 x por sentido) · A3 lanzar al aire y atrapar (2 x 10 por mano) · A4 golpe de muñeca contra la pared (2 x 10). El balón descansa sobre las yemas de los dedos separados, la palma queda libre. ¿La mano aún es pequeña? Usa pelota de softball o de tenis."],0,0,"grip"),
+B1:X(["Auslage in Zeitlupe","Preparación en cámara lenta"],["8 x","8 x"],["Ohne Ball, seitlich zum Ziel, Gegenfuß vorn. Auslage-Position (Bild 1) 3 Sek. halten, dann den Wurf in Zeitlupe bis zum Ausschwung. Gerne vor dem Spiegel oder per Video.","Sin balón, de lado al objetivo, pie contrario delante. Mantener 3 s la posición de preparación (imagen 1) y luego hacer el lanzamiento en cámara lenta hasta el remate. Mejor frente al espejo o con vídeo."],0,0,"seq"),
+B2:X(["Standwurf Tennisball","Lanzamiento parado con pelota de tenis"],["2 x 10","2 x 10"],["Aus Schrittstellung auf Wandziel oder Eimer, 4–5 m. Freie Hand zeigt aufs Ziel, Hüfte dreht mit.","Desde posición de pasos hacia una diana en la pared o un cubo, a 4–5 m. La mano libre señala el objetivo, la cadera gira."],0,0,"seq"),
+B3:X(["Kniender Wurf","Lanzamiento de rodillas"],["2 x 8","2 x 8"],["Wurfarm-seitiges Knie (rechts) am Boden, linker Fuß vorn. Nur Rumpfdrehung und Arm, 4 m. Isoliert die Kette Rumpf-Schulter-Arm. Aufrecht bleiben, weiche Unterlage fürs Knie.","Rodilla del lado del brazo lanzador (derecha) en el suelo, pie izquierdo delante. Solo giro de tronco y brazo, a 4 m. Aísla la cadena tronco-hombro-brazo. Mantenerse erguido, superficie blanda para la rodilla."],0,0,"kneel"),
+B4:X(["Standwurf Handball","Lanzamiento parado con balón"],["2 x 10","2 x 10"],["Wie B2, aber mit Spielball und aus 5–6 m. Erst wenn B2 sauber klappt.","Como B2, pero con balón oficial y desde 5–6 m. Solo cuando B2 sale limpio."],0,0,"seq"),
+B5:X(["Stemmschritt-Wurf","Lanzamiento con paso de impulso"],["2 x 8","2 x 8"],["3 Schritte: klein – klein – GROSS (links – rechts – LINKS), der große Gegenfuß setzt zum Ziel hin auf, dann Wurf. Erst gehen, dann traben.","3 pasos: corto – corto – LARGO (izquierdo – derecho – IZQUIERDO), el pie contrario grande apoya hacia el objetivo y después se lanza. Primero andando, luego trotando."],0,0,"seq"),
+B5z:X(["Stemmschritt-Wurf aufs Ziel","Paso de impulso a diana"],["3 x 8","3 x 8"],["3 Schritte: klein – klein – GROSS (links – rechts – LINKS), der große Gegenfuß setzt zum Ziel hin auf, dann Wurf – und ein Ziel treffen.","3 pasos: corto – corto – LARGO (izquierdo – derecho – IZQUIERDO), el pie contrario grande apoya hacia el objetivo, lanzar y acertar en una diana."],0,0,"seq"),
+B6:X(["Variationswürfe","Lanzamientos con variaciones"],["12 Würfe","12 lanzamientos"],["Gleiche Bewegung, ständig wechselnde Bedingungen: Ballart, Distanz (3–7 m), Zielhöhe, mit/ohne Schritt.","Mismo movimiento, condiciones que cambian constantemente: tipo de balón, distancia (3–7 m), altura de la diana, con/sin pasos."]),
+C1:X(["Medizinball-Rotation","Rotación con balón medicinal"],["2 x 8 je Seite","2 x 8 por lado"],["Seitlich zur Wand, Medizinball (ca. 1 kg) aus Beinen und Hüfte mit Rumpfdrehung gegen die Wand werfen und fangen. Die Bewegung ähnelt dem Wurf.","De lado a la pared, lanzar el balón medicinal (aprox. 1 kg) con la fuerza de piernas y cadera y rotación del tronco, y atraparlo. El movimiento se parece al lanzamiento."]),
+C2:X(["Liegestütz auf den Knien","Flexiones de rodillas"],["2 x 8","2 x 8"],["Gerader Körper von Knie bis Kopf, Brust langsam zum Boden, kraftvoll hoch. Leichter: an der Wand.","Cuerpo recto de rodillas a cabeza, bajar el pecho despacio hacia el suelo y subir con fuerza. Más fácil: contra la pared."]),
+C3:X(["Plank (Unterarmstütz)","Plancha sobre antebrazos"],["3 x 15–20 Sek.","3 x 15–20 s"],["Körper bildet eine gerade Linie, Bauch und Po anspannen.","El cuerpo forma una línea recta, abdomen y glúteos en tensión."]),
+C4:X(["Seitstütz","Plancha lateral"],["2 x 15 Sek. je Seite","2 x 15 s por lado"],["Auf Unterarm und Fuß seitlich stützen, Hüfte oben halten.","Apoyo lateral sobre antebrazo y pie, mantener la cadera arriba."]),
+C5:X(["Kniebeuge & Hocksprung","Sentadilla y salto"],["2 x 10 / 2 x 6","2 x 10 / 2 x 6"],["Kniebeuge mit geradem Rücken, dann kleine Sprünge mit weicher Landung. Beinkraft ist Wurfkraft.","Sentadilla con la espalda recta, después saltitos con aterrizaje suave. La fuerza de piernas es fuerza de lanzamiento."]),
+C6:X(["Schulter-Rotation (optional)","Rotación de hombro (opcional)"],["2 x 12 je Arm","2 x 12 por brazo"],["Mit leichtem Theraband, Ellenbogen am Körper, Unterarm langsam nach außen drehen. Schützt die Wurfschulter.","Con banda elástica ligera, codo pegado al cuerpo, girar el antebrazo despacio hacia fuera. Protege el hombro lanzador."]),
+D1:X(["Zielfeld-Challenge","Reto de la zona de tiro"],["10 Würfe","10 lanzamientos"],["Zielfeld (ca. 3 x 2 m) mit Kreide oder Klebeband an die Wand zeichnen, 3 x 3 Felder. 10 Würfe, Punkte: Ecke 3, Rand 2, Mitte 1, Fehlwurf 0. Start aus 4 m, später 5 m und 6 m. Gegen den eigenen Rekord spielen, nicht gegen andere.","Dibujar con tiza o cinta en la pared una zona de tiro (aprox. 3 x 2 m) de 3 x 3 casillas. 10 lanzamientos, puntos: esquina 3, borde 2, centro 1, fallo 0. Empezar a 4 m, luego 5 m y 6 m. Competir contra el propio récord, no contra otros."],"p",30,"target"),
+D3:X(["Wandernder Reifen","El aro que se mueve"],["10 Würfe","10 lanzamientos"],["Ein Elternteil hält einen Hula-Hoop-Reifen als Ziel und wechselt die Position (links/rechts/hoch/tief). Wurf durch den Reifen.","Un adulto sostiene un aro (hula hoop) como objetivo y cambia de posición (izquierda/derecha/alto/bajo). Lanzar a través del aro."],"h",10),
+D2:X(["Dosenschießen","Derribar latas"],["10–15 Würfe","10–15 lanzamientos"],["Dosen auf Hocker oder Ball in Eimer. Regel: 3 von 5 Treffer = einen Schritt weiter weg. So bleibt die Trefferquote bei ca. 60 % und das Kind motiviert.","Latas sobre un taburete o balón al cubo. Regla: 3 de 5 aciertos = un paso más lejos. Así el porcentaje de acierto se mantiene en torno al 60 % y el niño sigue motivado."],"h",15)};
+["4","5","6"].forEach(m=>{EX["D1_"+m]={...EX.D1,n:[EX.D1.n[0]+" "+m+" m",EX.D1.n[1]+" "+m+" m"]}});
+const SES=[[["B1","B2","D1_4"],["B2","C2","C3","C4"]],[["B3","B4","D1_5"],["C1","B5","C3","C5"]],[["B5z","D1_6","D3"],["B6","C1","C5","C6","D2"]]];
+const CUE=[["Auslage","Preparación","Ellenbogen auf Schulterhöhe, Ball hinter dem Ohr, freier Arm zeigt aufs Ziel, Gegenfuß vorn.","Codo a la altura del hombro, balón detrás de la oreja, brazo libre señala el objetivo, pie contrario delante."],["Hüfte dreht","Giro de cadera","Hüfte dreht zuerst, Gewicht wandert auf den vorderen Fuß, Ellenbogen bleibt oben.","La cadera gira primero, el peso pasa al pie delantero, el codo se mantiene arriba."],["Peitsche","Latigazo","Ellenbogen führt, Hand folgt: Arm streckt sich hoch nach vorn, Handgelenk schnappt nach.","El codo guía, la mano sigue: el brazo se estira hacia arriba y delante, la muñeca chasquea."],["Ausschwung","Remate","Arm schwingt locker nach vorn-unten aus, der Körper fängt die Bewegung ab.","El brazo se balancea suelto hacia delante y abajo, el cuerpo frena el movimiento."]];
+const TT={weite:[["Wurfweite","Distancia de lanzamiento"],["m","m"],["Handball nach 3 Schritten, bester von 3","Balón tras 3 pasos, mejor de 3 intentos"],.5],punkte:[["Zielfeld 5 m","Zona de tiro 5 m"],["Punkte (max. 30)","Puntos (máx. 30)"],["10 Würfe aus 5 m","10 lanzamientos desde 5 m"],1],fang:[["Fangen mit einer Hand","Atrapar con una mano"],["von 10","de 10"],["Hochwerfen und einhändig fangen","Lanzar al aire y atrapar con una mano"],1],video:[["Wurf-Video","Vídeo del lanzamiento"],["",""],["10 Sek. von der Seite filmen","Grabar 10 s de lado"],0]};
+/* Illustrationen */
+const FR=[[[-4,88],[-5,76],[-3,50],[-17,78],[-17,93],[-17,98],[7,80],[21,84],[8,27],[18,0],[-9,26],[-18,0]],[[1,88],[0,76],[2,50],[-6,82],[-16,89],[-20,92],[10,74],[17,66],[11,27],[20,0],[-2,26],[-12,2]],[[8,88],[4,76],[3,50],[14,90],[22,103],[26,108],[-3,66],[2,57],[12,27],[20,0],[-2,28],[-10,6]],[[15,82],[10,72],[2,50],[18,60],[26,50],[42,84],[0,64],[-7,58],[12,28],[20,0],[-4,30],[-15,12]]];
+const KN=[[[4,70],[2,58],[0,32],[-10,60],[-10,75],[-10,80],[12,62],[26,66],[16,34],[16,0],[-8,3],[-22,3]],[[12,69],[6,58],[0,32],[16,72],[24,84],[28,89],[-2,52],[2,45],[16,34],[16,0],[-8,3],[-22,3]]];
+function fig(j,ox,oy,s){const P=a=>(ox+a[0]*s).toFixed(1)+","+(oy-a[1]*s).toFixed(1),pl=(a,c,w)=>`<polyline points="${a.map(P).join(" ")}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`;
+const [h,sh,hi,we,wh,ba,fe,fh,kf,ff,kb,fb]=j,b=a=>({x:ox+a[0]*s,y:oy-a[1]*s});
+return pl([hi,kb,fb],"#3a5a8c",2.6)+pl([hi,kf,ff],"#2b6cb0",2.6)+pl([sh,hi],"currentColor",4)+pl([sh,fe,fh],"#2b6cb0",2.2)+pl([sh,we,wh],"#e8710a",2.8)+`<circle cx="${b(h).x}" cy="${b(h).y}" r="${7*s}" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="${b(ba).x}" cy="${b(ba).y}" r="${4.8*s}" fill="#f5b041" stroke="#a04000"/>`}
+const SV=(vb,inner)=>`<svg viewBox="${vb}" style="color:var(--navy)">${inner}</svg>`;
+function art(g){const es=R.lang=="es";
+if(g=="seq")return SV("0 0 400 150",FR.map((f,i)=>fig(f,i*100+46,140,1)+`<text x="${i*100+50}" y="12" text-anchor="middle" font-size="10" font-weight="700" style="fill:var(--ink)">${i+1} ${CUE[i][es?1:0]}</text>`).join(""));
+if(g=="kneel")return SV("0 0 220 115",KN.map((f,i)=>fig(f,60+i*100,105,1)+`<text x="${60+i*100}" y="12" text-anchor="middle" font-size="10" font-weight="700" style="fill:var(--ink)">${["Auslage|Preparación","Wurf|Lanzamiento"][i].split("|")[+es]}</text>`).join(""));
+if(g=="grip")return SV("0 0 156 120",`<circle cx="78" cy="46" r="34" fill="#f5b041" stroke="#a04000" stroke-width="1.4"/><rect x="42" y="90" width="72" height="14" rx="6" fill="#e5c9a8" stroke="#8a6a4a"/><path d="M108,94C130,84 130,52 110,34" fill="none" stroke="#8a6a4a" stroke-width="5" stroke-linecap="round"/><path d="M48,94C26,84 26,56 45,38" fill="none" stroke="#8a6a4a" stroke-width="5" stroke-linecap="round"/><circle cx="110" cy="34" r="3.2" fill="#e8710a"/><circle cx="45" cy="38" r="3.2" fill="#e8710a"/><path d="M78,82V89M75,86L78,89L81,86" stroke="#d00" fill="none"/><text x="86" y="87" font-size="8" font-weight="700" fill="#d00">${es?"¡Aire!":"Luft!"}</text><text x="78" y="116" text-anchor="middle" font-size="8" style="fill:var(--mut)">${es?"La palma no toca el balón":"Handfläche berührt den Ball nicht"}</text>`);
+if(g=="target"){const v=[[3,2,3],[2,1,2],[3,2,3]];return SV("0 0 150 112",`<text x="75" y="9" text-anchor="middle" font-size="8" style="fill:var(--mut)">${es?"Zona de tiro 3 x 2 m: puntos":"Zielfeld 3 x 2 m: Punkte"}</text>`+v.map((r,y)=>r.map((n,x)=>`<rect x="${6+x*46}" y="${14+y*30}" width="46" height="30" fill="${n==3?"#f5b041":n==2?"#d6e4f5":"#eef3fa"}" stroke="#14325c"/><text x="${29+x*46}" y="${34+y*30}" text-anchor="middle" font-size="12" font-weight="700" fill="#14325c">${n}</text>`).join("")).join(""))}return ""}
+/* Daten */
+const iso=d=>{const z=new Date(d);return new Date(z.getTime()-z.getTimezoneOffset()*6e4).toISOString().slice(0,10)};
+const today=()=>iso(new Date());
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const t=(k,o)=>{let s=(T[R.lang]||T.de)[k];if(o)for(const x in o)s=s.replace("{"+x+"}",o[x]);return s};
+const nm=x=>x[R.lang=="es"?1:0];
+const fd=s=>new Date(s+"T12:00:00").toLocaleDateString(R.lang=="es"?"es-ES":"de-DE",{day:"numeric",month:"short",year:"numeric"});
+const newKid=(n,e)=>({id:"k"+Date.now()+Math.floor(Math.random()*999),name:n,emoji:e||"🤾",start:today(),done:{},vals:{},tests:[]});
+const EM=["🤾","🦊","🚀","🐯","🌟","🐲","🦸","⚽"];
+function norm(r){const lg=(r&&r.lang)||((navigator.language||"").slice(0,2)=="es"?"es":"de");if(r&&r.kids&&r.kids.length){r.lang=lg;return r}const k=newKid(T[lg].kid);if(r&&r.done)Object.assign(k,{start:r.start||k.start,done:r.done,vals:r.vals||{},tests:r.tests||[]});return{kids:[k],cur:k.id,upd:(r&&r.upd)||0,lang:lg}}
+let R=norm(null),S,tab=0,W=1,last=null,dbDoc=null,addOpen=false,info=null,syncMsg="m1";
+try{const r=localStorage.getItem("wh1");if(r)R=norm(JSON.parse(r))}catch(e){}
+function pick(){S=R.kids.find(k=>k.id==R.cur)||R.kids[0];R.cur=S.id}
+pick();
+const curW=()=>Math.max(1,Math.min(12,Math.floor((new Date(today())-new Date(S.start))/6048e5)+1));
+W=curW();
+function save(){R.upd=Date.now();try{localStorage.setItem("wh1",JSON.stringify(R))}catch(e){}if(dbDoc)dbDoc.set({json:JSON.stringify(R)}).catch(()=>{})}
+const rows=(w,s)=>["WU","GR",...SES[w<=4?0:w<=8?1:2][s]];
+const key=(w,s,id)=>w+"AB"[s]+":"+id;
+const st=k=>S.done[k]||0;
+const stars=()=>Object.values(S.done).reduce((a,b)=>a+b,0);
+const sesDone=(w,s)=>rows(w,s).every(id=>st(key(w,s,id))>0);
+function toast(x){const e=document.getElementById("toast");e.textContent=x;e.style.display="block";clearTimeout(toast.t);toast.t=setTimeout(()=>e.style.display="none",2600)}
+function head(){document.documentElement.lang=R.lang;document.title=t("app").slice(3);document.getElementById("ttl").textContent=t("app");document.getElementById("lang").innerHTML=R.lang=="es"?"DE | <b>ES</b>":"<b>DE</b> | ES";
+document.getElementById("kids").innerHTML=`<div class="chips">${R.kids.map(k=>`<button class="chip ${k.id==R.cur?"on":""}" data-kid="${k.id}">${k.emoji} ${esc(k.name)}</button>`).join("")}<button class="chip" data-addk="1">＋</button></div>`+(addOpen?`<div class="f"><input id="nk" style="width:160px" maxlength="20" placeholder="${t("nph")}"><button class="btn" data-mk="1">${t("add")}</button></div>`:"");
+const n=stars();let i=0;LV.forEach((l,j)=>{if(n>=l[0])i=j});const nx=LV[i+1],li=R.lang=="es"?2:1;
+document.getElementById("lvl").innerHTML=`<b>${esc(S.name)} · ⭐ ${n} ${t("st")}</b> · ${LV[i][li]}`+(nx?`<div class="bar"><i style="width:${(n-LV[i][0])/(nx[0]-LV[i][0])*100}%"></i></div><small class="tip">${t("left",{n:nx[0]-n,l:nx[li]})}</small>`:`<div class="bar"><i style="width:100%"></i></div>`);
+document.getElementById("tabs").innerHTML=t("t").map((x,i)=>`<button class="${i==tab?"on":""}" data-tab="${i}">${x}</button>`).join("")}
+function qhtml(id,k){const e=EX[id],v=S.vals[k]||{};if(e.q=="p")return `<div class="q">${t("pts")} <input type="number" inputmode="numeric" min="0" max="30" data-k="${k}" data-f="a" value="${v.a??""}"> ${t("of")} 30</div>`;
+if(e.q=="h")return `<div class="q">${t("hit")} <input type="number" inputmode="numeric" min="0" data-k="${k}" data-f="a" value="${v.a??""}"> ${t("of")} <input type="number" inputmode="numeric" min="1" data-k="${k}" data-f="b" value="${v.b??e.m}"></div>`;return ""}
+function train(){const ph=W<=4?0:W<=8?1:2,c=curW(),li=R.lang=="es"?1:0;
+let h=`<div class="wk"><button class="n" data-w="-1">‹</button><div><b style="font-size:20px">${t("wk",{w:W})}</b>${sesDone(W,0)&&sesDone(W,1)?" 🏅":""}<br><small>${t("ph",{n:ph+1,p:PH[ph][li]})}${W==c?t("cur"):""}</small></div><button class="n" data-w="1">›</button></div>`;
+if(W!=c)h+=`<div style="text-align:center"><button class="btn g" data-w="0">${t("toCur")}</button></div>`;
+h+=`<p class="leg">${t("leg")}</p>`;
+[0,1].forEach(s=>{const r=rows(W,s),n=r.filter(id=>st(key(W,s,id))>0).length;
+h+=`<div class="card"><h2><span>${t("ses",{x:"AB"[s]})} <small class="tip">${t(s?"sB":"sA")}</small></span><span>${n}/${r.length}</span></h2>`;
+r.forEach(id=>{const e=EX[id],k=key(W,s,id),v=st(k);
+h+=`<div class="row"><button class="st s${v}${last==k?" pop":""}" data-s="${k}">${["","✓","⭐"][v]}</button><div class="mid"><b>${nm(e.n)}</b><span class="dos">${nm(e.d)}</span>${qhtml(id,k)}</div><button class="ib" data-i="${id}" aria-label="Info">i</button></div>`});
+if(n==r.length)h+=`<div class="done">${t("done")}</div>`;h+="</div>"});
+return h}
+function best(x){const a=S.tests.filter(y=>y.t==x);return a.length?Math.max(...a.map(y=>y.v)):null}
+const fn=x=>String(x).replace(".",",");
+function tests(){const li=R.lang=="es"?1:0;let h=`<p class="leg">${t("tn")}${[1,6,12].includes(curW())?t("tnow"):""}</p>`;
+for(const x in TT){const D=TT[x],a=S.tests.filter(y=>y.t==x).sort((p,q)=>p.d<q.d?-1:1),first=a[0];
+h+=`<div class="card"><h2>${D[0][li]}</h2><div class="tip">${D[2][li]}</div><div class="f"><input type="date" id="d_${x}" value="${today()}">`+(D[3]?`<input type="number" step="${D[3]}" inputmode="decimal" id="v_${x}"> <span>${D[1][li]}</span>`:"")+`<button class="btn" data-add="${x}">${D[3]?t("save"):t("vid")}</button></div>`;
+[...a].reverse().forEach(y=>{const dl=D[3]&&first&&y!==first?y.v-first.v:null;
+h+=`<div class="e"><span>${fd(y.d)} · <b>${D[3]?fn(y.v)+" "+(x=="weite"?"m":x=="punkte"?t("pk"):R.lang=="es"?"/10":"/10"):"🎬"}</b>${dl!=null?`<em>${t("since",{d:(dl>=0?"+":"")+fn(Math.round(dl*10)/10)})}</em>`:""}</span><button data-del="${y.id}">✕</button></div>`});
+h+="</div>"}return h}
+function ach(){const li=R.lang=="es"?1:0;let h=`<div class="card"><h2>${t("bad")}</h2><div class="grid">`;
+for(let w=1;w<=12;w++){const on=sesDone(w,0)&&sesDone(w,1);h+=`<div class="bd ${on?"on":""}"><span>${on?"🏅":"🔒"}</span>${t("wkn",{w})}</div>`}
+h+=`</div></div><div class="card"><h2>${t("best")}</h2>`;
+const zp=Object.keys(S.vals).filter(k=>k.includes("D1_")).map(k=>+S.vals[k].a||0),pb=zp.length?Math.max(...zp):null;
+h+=`<div class="e"><span>${t("zf")}</span><b>${pb!=null?t("zfv",{n:pb}):"–"}</b></div>`;
+for(const x of["weite","punkte","fang"]){const b=best(x);h+=`<div class="e"><span>${TT[x][0][li]}</span><b>${b!=null?fn(b)+(x=="weite"?" m":""):"–"}</b></div>`}
+return h+"</div>"}
+function setp(){document.getElementById("set").innerHTML=`<h2>${t("set",{n:esc(S.name)})}</h2><div class="f"><span>${t("nm")}</span><input id="nm" style="width:150px" maxlength="20" value="${esc(S.name)}"></div><div class="f"><span>${t("sd")}</span><input type="date" id="sd" value="${S.start}"></div><p class="tip">${t(syncMsg)}</p><div class="f"><button class="btn g" id="rs">${t("rs",{n:esc(S.name)})}</button>${R.kids.length>1?`<button class="btn g" id="dk">${t("dk",{n:esc(S.name)})}</button>`:""}</div>`}
+const EXA={A1:X(["Spreizgriff halten","Mantener el agarre abierto"],["3 x 10 Sek. je Hand","3 x 10 s por mano"],["Ball nur mit gespreizten Fingerkuppen halten, Handfläche frei. Hand drehen, Ball nicht fallen lassen.","Sujetar el balón solo con las yemas de los dedos separados, palma libre. Girar la mano sin dejar caer el balón."]),
+A2:X(["Ball kreisen","Hacer circular el balón"],["8 x je Richtung","8 x por sentido"],["Um Hüfte, um Kopf, Achter durch die Beine. Der Ball bleibt in den Fingern, nicht in der Handfläche.","Alrededor de la cadera, de la cabeza, ochos entre las piernas. El balón se queda en los dedos, no en la palma."]),
+A3:X(["Hochwerfen & fangen","Lanzar al aire y atrapar"],["2 x 10 je Hand","2 x 10 por mano"],["Ball ca. 1 m hoch werfen, einhändig fangen, Finger spreizen. Erst Softball, später Handball.","Lanzar el balón a ~1 m de altura y atraparlo con una mano, dedos separados. Primero softball, luego balón de balonmano."]),
+A4:X(["Schnipp-Wurf an die Wand","Golpe de muñeca contra la pared"],["2 x 10","2 x 10"],["Aus 2 m den Ball mit lockerem Handgelenk und Fingern gegen die Wand „schnippen“, Ellenbogen oben/vorn halten, fangen.","Desde 2 m, «chasquear» el balón contra la pared con muñeca y dedos sueltos, codo arriba/delante, y atrapar."])};
+const planId=id=>id=="GR"?"s1":id=="WU"?"x-WU":id.startsWith("D1")?"x-D1":id=="B5z"?"x-B5":"x-"+id;
+function openPlan(id){info=null;tab=3;render();setTimeout(()=>{const e=document.getElementById(id);e&&e.scrollIntoView({behavior:"smooth",block:"start"})},60)}
+function plan(){const li=R.lang=="es"?1:0,L=(a,b)=>li?b:a,bl=a=>`<ul class="bl">${a.map(x=>`<li>${x}</li>`).join("")}</ul>`,H=(id,x)=>`<h2 class="sh" id="${id}">${x}</h2>`,
+row=(id,code)=>{const e=EX[id]||EXA[id];return `<div class="pr" id="x-${code}"><b>${code} ${nm(e.n)}</b><span class="dos">${nm(e.d)}</span><div>${e.h[li]}</div></div>`},
+kv=(k,v)=>`<div class="pr"><b>${k}</b><div>${v}</div></div>`,
+TOC=[["s0",L("Überblick","Resumen")],["s1",L("Ballgriff","Agarre")],["s2",L("Wurfbewegung","Gesto")],["s3",L("Technik","Técnica")],["s4",L("Kraft","Fuerza")],["s5",L("Zielwurf","Tiro a diana")],["s6",L("Wochenplan","Plan semanal")],["s7",L("Messen","Medir")],["s8",L("Eltern","Padres")],["s9",L("Warnsignale","Alarma")]];
+let h=`<div class="chips">${TOC.map(c=>`<button class="chip" data-p="${c[0]}">${c[1]}</button>`).join("")}</div>`;
+h+=H("s0",L("Überblick","Resumen"))+`<div class="tip">${L("12-Wochen-Plan für ein Kind in der E-Jugend – Fokus: Wurftechnik, Wurfkraft, Treffsicherheit","Plan de 12 semanas para un niño de categoría infantil (E-Jugend, ca. 9–10 años) – Enfoque: técnica de lanzamiento, fuerza de lanzamiento, precisión")}</div>`+
+kv(L("Umfang","Dedicación"),L("<b>2 Einheiten pro Woche à ca. 25 Min.</b> (zu Hause, Garten oder Halle) + optional 3 Min. Ballgriff-Übung an 2–3 weiteren Tagen. Zusätzlich zum Vereinstraining.","<b>2 sesiones por semana de unos 25 min.</b> (en casa, jardín o pabellón) + opcionalmente 3 min. de ejercicio de agarre en 2–3 días más. Adicional al entrenamiento del club."))+
+kv(L("Material","Material"),L("Handball (Spielgröße der Altersklasse), Tennis- oder Softball, Medizinball ca. 1 kg (oder leichter), Wand, Kreide/Klebeband, Hula-Hoop-Reifen, Smartphone für Videos.","Balón de balonmano (talla de la categoría), pelota de tenis o de softball, balón medicinal de aprox. 1 kg (o más ligero), pared, tiza/cinta adhesiva, aro (hula hoop), móvil para grabar vídeos."))+
+kv(L("Ziele","Objetivos"),L("1. Sicherer Ballgriff auch mit kleiner Hand 2. Saubere Wurfbewegung (Ausholen, Hüfte, Peitsche) 3. Mehr Wurfkraft durch Technik und Rumpf 4. Höhere Trefferquote","1. Agarre seguro del balón también con mano pequeña 2. Gesto de lanzamiento limpio (preparación, cadera, latigazo) 3. Más fuerza de lanzamiento mediante técnica y tronco 4. Mayor porcentaje de acierto"))+
+kv(L("Hinweis","Nota"),L("Der Plan ist für Rechtshänder beschrieben. Bei Linkshändern alles spiegeln („Gegenfuß“ = rechter Fuß).","El plan está descrito para diestros. En el caso de zurdos, todo se invierte («pie contrario» = pie derecho)."))+
+`<h3>${L("Das Wichtigste vorab","Lo más importante de entrada")}</h3>`+bl(li?[
+"<b>La técnica vale más que la fuerza.</b> La fuerza de lanzamiento surge en una cadena: piernas → cadera → tronco → hombro → codo → mano. El brazo es solo el último eslabón. Quien lanza solo con el brazo es lento y sobrecarga el hombro.",
+"<b>Aprovechar la edad.</b> De los 9 a los 12 años se considera la «edad dorada del aprendizaje» para la coordinación y la técnica. Ahora toca construir calidad de movimiento, no entrenamiento de fuerza clásico con pesas.",
+"<b>Variar en lugar de repetir de forma rígida.</b> Cambiar balones, distancias y objetivos («aprendizaje diferencial») afianza la técnica mejor que 100 lanzamientos idénticos.",
+"<b>Adaptar el material al niño.</b> Un balón más pequeño y ligero (tenis/softball) permite el movimiento correcto aunque la mano sea todavía pequeña. Después, paso a paso, se pasa al balón de balonmano.",
+"<b>Objetivos en lugar de instrucciones sobre el cuerpo.</b> «Acierta en la esquina superior» funciona mejor que «gira la muñeca» (foco de atención externo). <b>Por sesión, una sola corrección.</b>",
+"<b>Proteger el hombro.</b> Regla práctica: no más de unos 30–50 lanzamientos por sesión, calentar siempre y parar de inmediato si hay dolor."]:[
+"<b>Technik schlägt Kraft.</b> Wurfkraft entsteht in einer Kette: Beine → Hüfte → Rumpf → Schulter → Ellenbogen → Hand. Der Arm ist nur das letzte Glied. Wer nur mit dem Arm wirft, ist langsam und belastet die Schulter.",
+"<b>Alter nutzen.</b> 9–12 Jahre gelten als „goldenes Lernalter“ für Koordination und Technik. Jetzt Bewegungsqualität aufbauen, kein klassisches Krafttraining mit Gewichten.",
+"<b>Variieren statt stur wiederholen.</b> Wechselnde Bälle, Distanzen und Ziele („differenzielles Lernen“) festigen die Technik besser als 100 identische Würfe.",
+"<b>Material ans Kind anpassen.</b> Ein kleinerer, leichterer Ball (Tennis-/Softball) erlaubt die richtige Bewegung, auch wenn die Hand noch klein ist. Danach Schritt für Schritt zum Handball.",
+"<b>Ziele statt Körperanweisungen.</b> „Triff die obere Ecke“ funktioniert besser als „dreh das Handgelenk“ (externer Aufmerksamkeitsfokus). <b>Pro Einheit nur eine einzige Korrektur.</b>",
+"<b>Schulter schützen.</b> Faustregel: nicht mehr als ca. 30–50 Würfe pro Einheit, immer aufwärmen, bei Schmerzen sofort stoppen."])+
+`<h3>${L("Ablauf einer Einheit (ca. 25 Min.)","Estructura de una sesión (aprox. 25 min.)")}</h3>`+
+`<div class="pr" id="x-WU"><b>5 min · ${L("Aufwärmen","Calentamiento")}</b><div>${EX.WU.h[li]}</div></div>`+
+kv(L("3 Min. · A – Ballgriff","3 min · A – Agarre del balón"),L("2–3 Übungen aus Kapitel 1.","2–3 ejercicios del capítulo 1."))+
+kv(L("10 Min. · B – Wurftechnik","10 min · B – Técnica de lanzamiento"),L("Übungen aus Kapitel 3 laut Wochenplan. Hier liegt der Schwerpunkt.","Ejercicios del capítulo 3 según el plan semanal. Aquí está el punto fuerte."))+
+kv(L("7 Min. · C/D – Kraft oder Zielwurf","7 min · C/D – Fuerza o tiro a diana"),L("Einheit A: Zielwurf (Kapitel 5). Einheit B: Rumpf- und Wurfkraft (Kapitel 4).","Sesión A: tiro a diana (capítulo 5). Sesión B: fuerza de tronco y de lanzamiento (capítulo 4)."))+
+`<div class="box">${L("<b>Wichtig für den Alltag:</b> Lieber 2 x 20 Minuten mit Spaß und guter Technik als 4 x pro Woche mit Frust. Fällt eine Einheit aus, einfach mit der nächsten weitermachen, nicht nachholen.","<b>Importante para el día a día:</b> Mejor 2 x 20 minutos con diversión y buena técnica que 4 veces por semana con frustración. Si se cae una sesión, simplemente seguir con la siguiente, sin recuperarla.")}</div>`;
+h+=H("s1","1 · "+L("Ballgriff – auch mit kleiner Hand","Agarre del balón – también con mano pequeña"))+art("grip")+bl(li?["El balón descansa sobre las <b>yemas y las almohadillas de los dedos</b>, con los dedos bien separados.","El pulgar y el meñique sujetan por los lados; <b>la palma queda libre</b> (un dedo de aire).","Muñeca relajada. Quien aprieta el balón contra la palma no puede soltarlo con rapidez.","Si la mano aún no llega: para los ejercicios de técnica usar <b>pelota de softball o de tenis</b> e introducir el balón de balonmano poco a poco. Sin resina, salvo que el club la prevea expresamente."]:["Ball liegt auf den <b>Fingerkuppen und -ballen</b>, die Finger sind weit gespreizt.","Daumen und kleiner Finger greifen von den Seiten, die <b>Handfläche bleibt frei</b> (ein Finger breit Luft).","Handgelenk locker lassen. Wer den Ball in die Handfläche presst, kann ihn nicht schnell abwerfen.","Passt die Handspanne noch nicht: für die Technikübungen <b>Softball oder Tennisball</b> nehmen, den Handball nur schrittweise einführen. Kein Harz, falls der Verein es nicht ausdrücklich vorsieht."])+["A1","A2","A3","A4"].map(a=>row(a,a)).join("");
+const ER=[["Ball wird „geschoben“, wenig Tempo","Ellenbogen zu tief, Ball vor dem Gesicht","„Ellenbogen hoch wie ein Flügel.“","El balón se «empuja», poca velocidad","Codo demasiado bajo, balón delante de la cara","«Codo arriba como un ala.»"],["Wurf nur aus dem Arm","Hüfte und Beine werden nicht genutzt, Körper bleibt frontal","„Bauchnabel erst zur Seite, dann zum Ziel.“","Lanzamiento solo con el brazo","No se usan cadera ni piernas, el cuerpo queda de frente","«Primero el ombligo de lado, luego hacia el objetivo.»"],["Ball rutscht, Wurf unpräzise","Ball in der Handfläche, Finger nicht gespreizt","„Luft unter der Handfläche.“","El balón resbala, lanzamiento impreciso","Balón en la palma, dedos no separados","«Aire bajo la palma.»"],["Würfe gehen zu tief oder zu hoch","Abwurfzeitpunkt, Hand schnappt nicht nach","„Zeig mit den Fingern dem Ball hinterher.“","Los lanzamientos van demasiado bajos o altos","Momento de suelta, la muñeca no chasquea","«Sigue la pelota con los dedos.»"],["Gleicher Fuß wie Wurfarm vorn","Schrittstellung falsch","„Gegenfuß zeigt aufs Ziel.“","El mismo pie que el brazo lanzador delante","Posición de pasos incorrecta","«El pie contrario apunta al objetivo.»"]];
+h+=H("s2","2 · "+L("Die Wurfbewegung (Schlagwurf) – das Ziel-Bild","El gesto de lanzamiento (lanzamiento en apoyo) – la imagen objetivo"))+art("seq")+`<ul class="cues">${CUE.map((c,i)=>`<li><b>${i+1} ${c[li]}:</b> ${c[2+li]}</li>`).join("")}</ul><h3>${L("Typische Fehler bei Kindern und der passende Hinweis","Errores típicos en niños y la indicación adecuada")}</h3>`+ER.map(r=>`<div class="pr"><b>${r[3*li]}</b><div>${L("Ursache","Causa")}: ${r[3*li+1]}<br>${L("Ein Hinweis (nur einer!)","Una indicación (¡solo una!)")}: ${r[3*li+2]}</div></div>`).join("");
+h+=H("s3","3 · "+L("Wurftechnik-Übungen (Block B)","Ejercicios de técnica de lanzamiento (bloque B)"))+["B1","B2","B3"].map(c=>row(c,c)).join("")+art("kneel")+["B4","B5","B6"].map(c=>row(c,c)).join("");
+h+=H("s4","4 · "+L("Wurfkraft: Rumpf, Beine, Schulterstabilität (Block C)","Fuerza de lanzamiento: tronco, piernas, estabilidad del hombro (bloque C)"))+`<div class="tip">${L("Nur mit Körpergewicht und leichten Geräten. Bewegung schnell und sauber, nicht bis zur Erschöpfung.","Solo con el peso corporal y aparatos ligeros. Movimiento rápido y limpio, no hasta el agotamiento.")}</div>`+["C1","C2","C3","C4","C5","C6"].map(c=>row(c,c)).join("");
+h+=H("s5","5 · "+L("Genauigkeit: Zielwurf (Block D)","Precisión: tiro a diana (bloque D)"))+art("target")+["D1","D2","D3"].map(c=>row(c,c)).join("");
+h+=H("s6","6 · "+L("Wochenplan (12 Wochen)","Plan semanal (12 semanas)"))+`<div class="tip">${L("Jede Einheit beginnt mit Aufwärmen (5 Min.) und Ballgriff A1–A4 (3 Min., 2–3 Übungen auswählen). Einheit A = Technik + Zielwurf, Einheit B = Technik + Kraft.","Cada sesión empieza con calentamiento (5 min.) y agarre del balón A1–A4 (3 min., elegir 2–3 ejercicios). Sesión A = técnica + tiro a diana, sesión B = técnica + fuerza.")}</div>`+
+[0,1,2].map(p=>`<div class="pr"><b>${L("Phase","Fase")} ${p+1} · ${L("Wochen","Semanas")} ${[ "1–4","5–8","9–12"][p]} – ${PH[p][li]}</b><div>${[0,1].map(s=>`<b>${L("Einheit","Sesión")} ${"AB"[s]}:</b> ${SES[p][s].map(id=>nm(EX[id].n)).join(" · ")}`).join("<br>")}</div></div>`).join("")+`<div class="tip">${L("Wird eine Übung noch nicht sauber ausgeführt, bleibt das Kind eine Woche länger in der Phase. Der Plan ist ein Rahmen, kein Zwang.","Si un ejercicio todavía no sale limpio, el niño se queda una semana más en la fase. El plan es un marco, no una obligación.")}</div>`;
+h+=H("s7","7 · "+L("Fortschritt messen","Medir el progreso"))+`<div class="tip">${L("Drei einfache Tests in Woche 1, 6 und 12. Immer gleiche Bedingungen (gleicher Ball, gleicher Ort, nach dem Aufwärmen).","Tres pruebas sencillas en la semana 1, la semana 6 y la semana 12. Siempre en las mismas condiciones (mismo balón, mismo lugar, después de calentar).")}</div>`+Object.values(TT).map(D=>kv(D[0][li],D[2][li]+(D[1][li]?" ("+D[1][li]+")":""))).join("")+`<div class="tip">${L("Tipp: Wurf von der Seite filmen und Bild 1–4 vergleichen.","Consejo: grabar el lanzamiento de lado y compararlo con las imágenes 1–4.")}</div>`;
+h+=H("s8","8 · "+L("Tipps für Eltern","Consejos para los padres"))+bl(li?["<b>Primero lo positivo.</b> Primero nombrar lo que estuvo bien («¡Qué bien tenías el codo arriba!») y, como mucho, una mejora.","<b>Breve y lúdico.</b> Cuando se acaba la concentración, la sesión termina. Acabar con un acierto.","<b>Coordinar con el club.</b> El entrenador ve el lanzamiento en directo. Sus indicaciones tienen prioridad, el plan solo complementa.","<b>Sin comparaciones</b> con niños más grandes o más fuertes. Precisamente los niños pequeños se benefician más de una buena técnica.","<b>Pausas suficientes.</b> En días con entrenamiento del club o partido, no añadir otra sesión de lanzamiento; vigilar el volumen total de lanzamientos."]:["<b>Positives zuerst.</b> Erst benennen, was gut war („Der Ellenbogen war schön hoch!“), dann höchstens eine Verbesserung.","<b>Kurz und spielerisch.</b> Endet die Konzentration, ist die Einheit zu Ende. Mit einem Treffer aufhören.","<b>Mit dem Verein abstimmen.</b> Der Trainer sieht den Wurf live. Seine Hinweise haben Vorrang, der Plan ergänzt nur.","<b>Keine Vergleiche</b> mit größeren oder stärkeren Kindern. Gerade kleine Kinder profitieren überproportional von guter Technik.","<b>Ausreichend Pausen.</b> An Tagen mit Vereinstraining oder Spiel keine zusätzliche Wurfeinheit, Wurfvolumen insgesamt im Blick behalten."]);
+h+=H("s9","9 · "+L("Warnsignale: Training stoppen","Señales de alarma: parar el entrenamiento"))+`<div class="box w">${L("Schmerzen in <b>Schulter oder Ellenbogen</b> beim oder nach dem Wurf, Kribbeln im Arm oder ein deutlicher Kraftverlust: Wurftraining pausieren und ärztlich (Kinderarzt/Sportmedizin) abklären lassen. Nicht „durchtrainieren“. Im Wachstum sind die Wachstumsfugen empfindlich.","Dolor en el <b>hombro o el codo</b> durante o después del lanzamiento, hormigueo en el brazo o una pérdida de fuerza evidente: pausar el entrenamiento de lanzamiento y consultar al médico (pediatra/medicina deportiva). No «entrenar a través del dolor». En la etapa de crecimiento, los cartílagos de crecimiento son sensibles.")}</div><div class="tip">${L("Hintergrund: Der Plan stützt sich auf gängige Grundsätze der Trainingswissenschaft im Nachwuchsbereich (langfristiger Leistungsaufbau, bewegungsorientierter Technikerwerb, variables Üben, externer Fokus) sowie die Praxis der Wurfschulung im Handball. Er ersetzt weder Trainer-Feedback noch eine medizinische Beratung.","Fundamento: el plan se apoya en principios habituales de la ciencia del entrenamiento en categorías de formación (desarrollo deportivo a largo plazo, adquisición técnica orientada al movimiento, práctica variable, foco externo) y en la práctica de la enseñanza del lanzamiento en balonmano. No sustituye ni el feedback del entrenador ni el asesoramiento médico.")}</div>`;
+return h}
+function ov(){const o=document.getElementById("ov");if(!info){o.className="";return}const e=EX[info],li=R.lang=="es"?1:0;
+o.className="on";o.innerHTML=`<div class="card"><h2><span>${nm(e.n)}</span><button class="btn g" data-x="1">${t("close")}</button></h2><div class="dos" style="margin:0 0 6px">${t("dose")}: ${nm(e.d)}</div>${e.g?art(e.g):""}${e.g=="seq"?`<ul class="cues">${CUE.map((c,i)=>`<li><b>${i+1} ${c[li]}:</b> ${c[2+li]}</li>`).join("")}</ul>`:""}<h2 style="margin-top:8px">${t("how")}</h2><div>${e.h[li]}</div><div class="f" style="margin-top:10px"><button class="btn" data-p="${planId(info)}">${t("pl")}</button>${e.g=="seq"?`<button class="btn g" data-p="s2">${t("pl2")}</button>`:""}</div></div>`}
+function render(){head();document.getElementById("view").innerHTML=[train,tests,ach,plan][tab]();ov();if(last){const e=document.querySelector(`[data-s="${last}"]`);if(e&&st(last)==2)e.classList.add("pop");last=null}}
+document.addEventListener("click",e=>{if(e.target.id=="ov"){info=null;return ov()}const b=e.target.closest("button");if(!b)return;const d=b.dataset;
+if(d.i){info=d.i;ov()}
+else if(d.x){info=null;ov()}
+else if(d.p){openPlan(d.p)}
+else if(b.id=="lang"){R.lang=R.lang=="es"?"de":"es";save();render();setp()}
+else if(d.kid){R.cur=d.kid;pick();W=curW();save();render();setp()}
+else if(d.addk){addOpen=!addOpen;render();setTimeout(()=>{const i=document.getElementById("nk");i&&i.focus()},50)}
+else if(d.mk){const n=document.getElementById("nk").value.trim();if(!n)return toast(t("needn"));const k=newKid(n.slice(0,20),EM[R.kids.length%EM.length]);R.kids.push(k);R.cur=k.id;pick();addOpen=false;W=1;save();render();setp();toast(t("welc",{n:k.name}))}
+else if(d.tab!=null){tab=+d.tab;render()}
+else if(d.w!=null){W=d.w==0?curW():Math.max(1,Math.min(12,W+ +d.w));render()}
+else if(d.s){const v=(st(d.s)+1)%3;S.done[d.s]=v;if(!v)delete S.done[d.s];last=d.s;save();render();
+const ses=+(d.s.split(":")[0].slice(-1)=="B"),w=parseInt(d.s);if(v==2)toast(t("cl"));else if(v==1)toast(t("ok"));if(v&&sesDone(w,ses))setTimeout(()=>toast(t("done")),900)}
+else if(d.add){const x=d.add,iv=TT[x][3]?parseFloat(document.getElementById("v_"+x).value.replace(",",".")):1,dt=document.getElementById("d_"+x).value;
+if(!(iv>=0)||!dt)return toast(t("needv"));const bs=best(x);S.tests.push({id:Date.now(),t:x,d:dt,v:iv});save();render();if(TT[x][3]&&bs!=null&&iv>bs)toast(t("rec"))}
+else if(d.del){S.tests=S.tests.filter(x=>x.id!=d.del);save();render()}
+else if(b.id=="gear"){document.getElementById("set").classList.toggle("on");setp()}
+else if(b.id=="rs"||b.id=="dk"){if(d.c){if(b.id=="rs")Object.assign(S,{start:today(),done:{},vals:{},tests:[]});else{R.kids=R.kids.filter(k=>k!=S);pick()}save();W=curW();render();setp()}else{b.dataset.c=1;b.textContent=t("sure")}}});
+document.addEventListener("change",e=>{const x=e.target;if(x.dataset.k){const v=S.vals[x.dataset.k]||(S.vals[x.dataset.k]={});v[x.dataset.f]=x.value===""?null:+x.value;save()}
+else if(x.id=="sd"&&x.value){S.start=x.value;save();W=curW();render()}
+else if(x.id=="nm"){S.name=x.value.trim().slice(0,20)||S.name;save();render()}});
+render();
+(async()=>{try{if(!window.claude||!claude.use)return;const [db,user]=await Promise.all([claude.use("db"),claude.use("user")]);if(!db||!user)return;const me=await user.me();if(!me||!me.id)return;
+dbDoc=db.collection("data/users/"+me.id).doc("state");syncMsg="m2";
+dbDoc.onSnapshot(s=>{if(!s.exists){if(R.upd)dbDoc.set({json:JSON.stringify(R)}).catch(()=>{});return}
+try{const r=norm(JSON.parse(s.data().json));if((r.upd||0)>(R.upd||0)){R=r;pick();try{localStorage.setItem("wh1",JSON.stringify(R))}catch(e){}W=curW();render()}}catch(e){}},()=>{})}catch(e){}})();
+</script>
+</body>
+</html>
